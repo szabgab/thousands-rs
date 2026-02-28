@@ -8,7 +8,8 @@ impl Separable for str {
         let (before, number, after, count) = find_span(&self, |c| policy.digits.contains(&c));
         let iter = SeparatorIterator::new(&policy, count);
 
-        let mut result = String::with_capacity(self.len() + iter.sep_len());
+        let mut result = String::with_capacity(self.len() + iter.sep_len() * policy.separator.len());
+
 
         result.push_str(before);
 
